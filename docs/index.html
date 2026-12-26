@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI Test Agent — Evidence Report (sample run)</title>
+<meta name="description" content="Sample evidence report from the Agentic AI Test Agent: goal, plan, 12 field-level assertions and tool-call evidence. Mock tools, generic data.">
+<style>
+  :root{
+    --bg:#f6f8fa; --card:#ffffff; --text:#1f2328; --muted:#59636e;
+    --border:#d1d9e0; --accent:#0969da; --pass:#1a7f37; --pass-bg:#dafbe1;
+    --code-bg:#0d1117; --code-text:#e6edf3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --card:#151b23; --text:#e6edf3; --muted:#9198a1;
+           --border:#30363d; --accent:#4493f8; --pass:#3fb950; --pass-bg:#12261a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+  header{margin-bottom:24px}
+  h1{font-size:1.7rem;margin:0 0 6px}
+  h2{font-size:1.15rem;margin:0 0 12px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;
+        padding:20px 22px;margin-bottom:18px}
+  .verdict{display:inline-block;background:var(--pass-bg);color:var(--pass);
+           border:1px solid var(--pass);border-radius:999px;
+           padding:2px 12px;font-weight:600;font-size:.9rem}
+  .notice{border-left:4px solid var(--accent);padding:10px 14px;
+          background:var(--card);border-radius:0 8px 8px 0;margin-bottom:18px}
+  ol.plan{margin:0;padding-left:22px}
+  ol.plan li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);
+        vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+  td code{word-break:break-word}
+  .pass{color:var(--pass);font-weight:700;white-space:nowrap}
+  pre{background:var(--code-bg);color:var(--code-text);border-radius:8px;
+      padding:16px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:0}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem}
+  .node{border:1px solid var(--border);border-radius:8px;padding:8px 12px;
+        background:var(--bg)}
+  .node b{display:block;font-size:.95rem}
+  .node span{color:var(--muted);font-size:.82rem}
+  .arrow{color:var(--muted)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+  @media (max-width:640px){ th:nth-child(2),td:nth-child(2){display:none} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Agentic AI Test Agent — Evidence Report</h1>
+    <p class="muted">End-to-end verification of an event-driven billing flow:
+    goal → plan → MCP-shaped tool calls → field-level assertions → evidence.</p>
+    <p><span class="verdict">Verdict: PASS — 12/12 assertions</span></p>
+  </header>
+
+  <div class="notice">
+    <strong>Sample run with mock tools.</strong> Kafka, the database, the
+    enquiry API, alarms and metrics are in-process mocks (Python standard
+    library only, no API key, no network). All data is generic and synthetic.
+    Reproduce it with one command: <code>python3 main.py</code>
+  </div>
+
+  <section class="card">
+    <h2>Goal</h2>
+    <p><code>verify balance adjustment event is processed end to end</code></p>
+    <p class="muted">Scenario: <code>happy</code> · Event:
+    <code>evt-3eb0a9d0</code> · Customer: <code>CUST-1001</code> ·
+    Amount: <code>250.0 USD</code></p>
+  </section>
+
+  <section class="card">
+    <h2>Plan</h2>
+    <ol class="plan">
+      <li>Publish a balance adjustment event with a unique event_id</li>
+      <li>Poll the database until the event is stored (or attempts run out)</li>
+      <li>Confirm the same event through the enquiry API</li>
+      <li>Check that no critical alarm is active</li>
+      <li>Check the processed-events metric moved</li>
+      <li>Assert every field matches what was published</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Architecture</h2>
+    <div class="flow" aria-label="Architecture flow">
+      <div class="node"><b>Test goal</b><span>plain language</span></div>
+      <span class="arrow">→</span>
+      <div class="node"><b>TestAgent</b><span>plan → act → assert</span></div>
+      <span class="arrow">→</span>
+      <div class="node"><b>Tool registry</b><span>MCP-shaped</span></div>
+      <span class="arrow">→</span>
+      <div class="node"><b>publish_event</b><span>mock Kafka</span></div>
+      <div class="node"><b>query_db</b><span>mock DB</span></div>
+      <div class="node"><b>call_enquiry_api</b><span>mock REST</span></div>
+      <div class="node"><b>check_alarm</b><span>mock</span></div>
+      <div class="node"><b>check_metric</b><span>mock</span></div>
+      <span class="arrow">→</span>
+      <div class="node"><b>Evidence report</b><span>report.json + report.md</span></div>
+    </div>
+    <p class="muted" style="margin-top:12px">The mock downstream validates and
+    stores the event; the agent then confirms it through the database and the
+    enquiry API, and checks alarms and metrics — a broker acknowledgement
+    alone never counts as verified.</p>
+  </section>
+
+  <section class="card">
+    <h2>Assertions (12/12 PASS)</h2>
+    <table>
+      <thead>
+        <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>publish accepted by broker</td><td><code>True</code></td><td><code>True</code></td><td class="pass">PASS</td></tr>
+        <tr><td>event stored in database</td><td><code>True</code></td><td><code>True</code></td><td class="pass">PASS</td></tr>
+        <tr><td>db.customer_id</td><td><code>CUST-1001</code></td><td><code>CUST-1001</code></td><td class="pass">PASS</td></tr>
+        <tr><td>db.event_type</td><td><code>balance_adjustment</code></td><td><code>balance_adjustment</code></td><td class="pass">PASS</td></tr>
+        <tr><td>db.amount</td><td><code>250.0</code></td><td><code>250.0</code></td><td class="pass">PASS</td></tr>
+        <tr><td>db.currency</td><td><code>USD</code></td><td><code>USD</code></td><td class="pass">PASS</td></tr>
+        <tr><td>db.status</td><td><code>processed</code></td><td><code>processed</code></td><td class="pass">PASS</td></tr>
+        <tr><td>enquiry API status code</td><td><code>200</code></td><td><code>200</code></td><td class="pass">PASS</td></tr>
+        <tr><td>enquiry.customer_id</td><td><code>CUST-1001</code></td><td><code>CUST-1001</code></td><td class="pass">PASS</td></tr>
+        <tr><td>enquiry.amount</td><td><code>250.0</code></td><td><code>250.0</code></td><td class="pass">PASS</td></tr>
+        <tr><td>no critical alarms</td><td><code>0</code></td><td><code>0</code></td><td class="pass">PASS</td></tr>
+        <tr><td>events_processed_total &gt;= 1</td><td><code>True</code></td><td><code>True</code></td><td class="pass">PASS</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Evidence (JSON snippet)</h2>
+    <p class="muted">Excerpt from <code>output/report.json</code> — every tool
+    call's input and output is recorded, so a failure is diagnosable from the
+    report alone.</p>
+<pre>{
+  "goal": "verify balance adjustment event is processed end to end",
+  "scenario": "happy",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Publish balance adjustment event",
+      "tool": "publish_event",
+      "input": {
+        "topic": "billing.events",
+        "event": {
+          "event_id": "evt-3eb0a9d0",
+          "customer_id": "CUST-1001",
+          "event_type": "balance_adjustment",
+          "amount": 250.0,
+          "currency": "USD"
+        }
+      },
+      "output": {
+        "accepted": true,
+        "offset": 0,
+        "note": "acknowledged by broker; downstream processing is async"
+      }
+    },
+    {
+      "step": 3,
+      "action": "Confirm event via enquiry API",
+      "tool": "call_enquiry_api",
+      "output": { "status_code": 200, "body": { "status": "processed" } }
+    }
+  ],
+  "assertions": [
+    { "name": "db.amount", "expected": 250.0, "actual": 250.0, "passed": true }
+  ],
+  "verdict": "PASS (12/12 assertions passed)"
+}</pre>
+  </section>
+
+  <section class="card">
+    <h2>Why this matters</h2>
+    <p>A broker acknowledgement only proves an event was <em>accepted</em> —
+    not that it was validated, stored, or visible to a support user. This
+    agent also ships two failure scenarios
+    (<code>--scenario bad-event</code>, FAIL 1/12, and
+    <code>--scenario missing-event</code>, a silent drop where publish and
+    alarms look fine yet end-to-end assertions fail), each producing the same
+    style of evidence report with exit code <code>1</code> for CI.</p>
+  </section>
+
+  <footer>
+    <p>Source: <a href="https://github.com/fahadh10796/agentic-ai-test-agent">github.com/fahadh10796/agentic-ai-test-agent</a>
+    · Built by Jasim Fahadh, Senior SDET / QA Automation Engineer (8+ years),
+    Chennai · Python 3.10+ standard library only · MIT licensed.</p>
+  </footer>
+</main>
+</body>
+</html>
